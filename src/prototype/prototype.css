@@ -1,0 +1,54 @@
+/* PROTOTYPE ONLY — delete src/prototype/ before launch. Unlayered, so these
+   beat Tailwind utilities. The chosen defaults live in src/styles/global.css
+   (sans labels, Geist, standard grain, system theme); this file only adds the
+   alternatives. Exception: Projects — once prototype.css is gone, also delete
+   ProjectsGrid and the wrappers in sections/Projects.astro. */
+@import "@fontsource-variable/inter";
+
+/* Small labels: sans (default) ↔ mono uppercase. */
+html[data-labels="mono"] .lbl {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+html[data-labels="mono"] .meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+/* Font: Geist + Geist Mono (default) ↔ system ↔ Inter (with system mono). */
+html[data-font="system"],
+html[data-font="inter"] {
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+html[data-font="inter"] {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Projects: list (default) ↔ box grid. Both are rendered. */
+html:not([data-projects="grid"]) [data-projects-view="grid"],
+html[data-projects="grid"] [data-projects-view="list"] {
+  display: none;
+}
+
+/* Grain: off / low / med / std (default) / high. Each level sets the opacity
+   of the light-theme and dark-theme grain layers. */
+html[data-grain="off"] body::before,
+html[data-grain="off"] body::after {
+  display: none;
+}
+html[data-grain="low"] {
+  --grain-light: 0.35;
+  --grain-dark: 0.43;
+}
+html[data-grain="medium"] {
+  --grain-light: 0.55;
+  --grain-dark: 0.72;
+}
+html[data-grain="high"] {
+  --grain-light: 1;
+  --grain-dark: 1;
+}

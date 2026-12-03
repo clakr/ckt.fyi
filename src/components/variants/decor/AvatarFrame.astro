@@ -1,0 +1,33 @@
+---
+// Variant C: square hairline frame with corner brackets around the avatar.
+---
+
+<div class="frame">
+  <span class="corner tl"></span>
+  <span class="corner tr"></span>
+  <span class="corner bl"></span>
+  <span class="corner br"></span>
+  <slot />
+</div>
+
+<style>
+  .frame {
+    position: relative;
+    display: inline-block;
+    padding: 8px;
+    outline: 1px solid var(--color-line);
+  }
+  .corner {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    pointer-events: none;
+    border-color: var(--color-mark);
+    border-style: solid;
+    border-width: 0;
+  }
+  .tl { top: -1px; left: -1px; border-top-width: 1px; border-left-width: 1px; }
+  .tr { top: -1px; right: -1px; border-top-width: 1px; border-right-width: 1px; }
+  .bl { bottom: -1px; left: -1px; border-bottom-width: 1px; border-left-width: 1px; }
+  .br { bottom: -1px; right: -1px; border-bottom-width: 1px; border-right-width: 1px; }
+</style>

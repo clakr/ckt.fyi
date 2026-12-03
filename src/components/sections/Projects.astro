@@ -1,0 +1,10 @@
+---
+// PROTOTYPE: both layouts render; the toggle panel hides one (src/prototype/prototype.css).
+// Once decided, delete the losing component and its wrapper.
+import ProjectsGrid from "./ProjectsGrid.astro";
+import ProjectsList from "./ProjectsList.astro";
+---
+
+<h2 class="lbl">Projects</h2>
+<div data-projects-view="grid"><ProjectsGrid /></div>
+<div data-projects-view="list"><ProjectsList /></div>

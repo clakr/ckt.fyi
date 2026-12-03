@@ -1,1 +1,125 @@
 @import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+/* Colour tokens use light-dark(): they follow the OS theme by default and
+   follow `color-scheme` when something pins it (see [data-theme] below). */
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Page backgrounds (after opencode.ai): near-white / near-black. */
+  --color-page: light-dark(#fbfbfb, #0c0c0c);
+  --color-fg: light-dark(var(--color-gray-950), var(--color-gray-100));
+  --color-subtle: light-dark(var(--color-gray-600), var(--color-gray-400));
+  /* Light value is gray-500 nudged darker (L 55.1% → 52%) so small labels stay
+     above 4.5:1 on the grain-darkened background (~#f5f5f5 on average). */
+  --color-muted: light-dark(oklch(52% 0.027 264.364), var(--color-gray-400));
+  /* Hairlines (tailwindcss.com uses gray-950/5 and white/10). */
+  --color-line: light-dark(rgb(3 7 18 / 0.08), rgb(255 255 255 / 0.1));
+  /* Technical marks (ticks, brackets, dimension lines). */
+  --color-mark: light-dark(rgb(3 7 18 / 0.25), rgb(255 255 255 / 0.3));
+  --color-fill: light-dark(rgb(3 7 18 / 0.05), rgb(255 255 255 / 0.1));
+  --color-hover: light-dark(rgb(3 7 18 / 0.025), rgb(255 255 255 / 0.05));
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  html {
+    @apply bg-page text-fg antialiased;
+    /* Horizontal rules extend to the viewport edges; clip the overflow they'd cause. */
+    overflow-x: clip;
+    scroll-behavior: smooth;
+  }
+
+  /* Grain: inline SVG feTurbulence used as a mask over a grain colour, painted
+     behind all content (z-index -1 in the root stacking context) so it never
+     touches text contrast. Two layers, one per theme (the other one's colour is
+     transparent via light-dark()):
+     - ::before, light theme: contrast-boosted noise (sparse, crisper specks),
+       so the texture is visible without darkening the page on average.
+     - ::after, dark theme: the original soft noise.
+     Strength = opacity, set per level by --grain-light / --grain-dark. */
+  html {
+    --grain-light: 0.75;
+    --grain-dark: 0.72;
+  }
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  body::before {
+    opacity: var(--grain-light);
+    background-color: light-dark(rgb(0 0 0 / 0.16), transparent);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='4' intercept='-2'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  body::after {
+    opacity: var(--grain-dark);
+    background-color: light-dark(transparent, rgb(255 255 255 / 0.18));
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Full-bleed horizontal hairline. Place on a `relative` element; the line
+   sits on its top edge and runs to both viewport edges. */
+@utility rule-t {
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -100vw;
+    right: -100vw;
+    height: 1px;
+    background: var(--color-line);
+    pointer-events: none;
+  }
+}
+
+/* Same hairline on the bottom edge (::after), e.g. for the top band. */
+@utility rule-b {
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -100vw;
+    right: -100vw;
+    height: 1px;
+    background: var(--color-line);
+    pointer-events: none;
+  }
+}
+
+/* Desktop section rules: start at the column divider instead of the left
+   viewport edge, so they never run behind the sticky left column. */
+@utility rule-from-divider {
+  &::before {
+    left: 0;
+  }
+}
+
+/* Small labels: section headings ("Intro") and metadata (dates, footer). */
+@utility lbl {
+  font-size: 0.8125rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+@utility meta {
+  font-size: 0.8125rem;
+  line-height: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
+}

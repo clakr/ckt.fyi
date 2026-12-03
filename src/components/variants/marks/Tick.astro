@@ -1,0 +1,23 @@
+---
+// Variant B + C: small "+" centred on a line crossing. Position it with
+// top/left classes on a `relative` parent.
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<span class:list={["tick", className]} aria-hidden="true"></span>
+
+<style>
+  .tick {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    translate: -50% -50%;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--color-mark), var(--color-mark)) center / 1px 100% no-repeat,
+      linear-gradient(var(--color-mark), var(--color-mark)) center / 100% 1px no-repeat;
+  }
+</style>

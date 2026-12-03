@@ -1,0 +1,17 @@
+---
+// Variant C: faint 8px dot grid filling its (relative) parent, e.g. the top band.
+---
+
+<div class="dots" aria-hidden="true"></div>
+
+<style>
+  .dots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image: radial-gradient(var(--color-mark) 0.6px, transparent 0.8px);
+    background-size: 8px 8px;
+    background-position: 4px 4px;
+  }
+</style>

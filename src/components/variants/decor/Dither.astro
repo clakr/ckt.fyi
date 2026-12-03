@@ -1,0 +1,30 @@
+---
+// Variant C: pixel-dither accent (after opencode.ai) — crisp 6px checker
+// squares on a divider, fading out so it reads as texture, not a band.
+interface Props {
+  class?: string;
+  from?: "left" | "right";
+}
+const { class: className, from = "left" } = Astro.props;
+---
+
+<div class:list={["dither", className]} data-from={from} aria-hidden="true"></div>
+
+<style>
+  .dither {
+    position: absolute;
+    height: 12px;
+    pointer-events: none;
+    background-color: var(--color-mark);
+    opacity: 0.3;
+    mask-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6v6h-6zM6 6h6v6h-6z'/%3E%3C/svg%3E"),
+      linear-gradient(to right, black, transparent 60%);
+    mask-composite: intersect;
+  }
+  .dither[data-from="right"] {
+    mask-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6v6h-6zM6 6h6v6h-6z'/%3E%3C/svg%3E"),
+      linear-gradient(to left, black, transparent 40%);
+  }
+</style>

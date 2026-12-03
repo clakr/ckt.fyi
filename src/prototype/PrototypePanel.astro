@@ -1,0 +1,110 @@
+---
+// PROTOTYPE ONLY — delete src/prototype/ before launch.
+// Floating panel for the open design choices. Choices persist in localStorage
+// ("ckt-prototype-v3"; bump the version to reset everyone's saved choices) and are applied as <html data-*> attributes.
+const groups = [
+  { key: "labels", name: "Labels", options: [["sans", "Sans"], ["mono", "Mono caps"]] },
+  { key: "font", name: "Font", options: [["geist", "Geist"], ["system", "System"], ["inter", "Inter"]] },
+  { key: "projects", name: "Projects", options: [["list", "List"], ["grid", "Grid"]] },
+  {
+    key: "grain",
+    name: "Grain",
+    options: [["off", "Off"], ["low", "Low"], ["medium", "Med"], ["std", "Std"], ["high", "High"]],
+  },
+  { key: "theme", name: "Theme", options: [["system", "System"], ["light", "Light"], ["dark", "Dark"]] },
+];
+// `/` renders B (the chosen variant); /b is kept as an alias.
+const variants = [
+  ["/variants", "All"],
+  ["/a", "A"],
+  ["/", "B"],
+  ["/c", "C"],
+];
+const raw = Astro.url.pathname.replace(/\/$/, "") || "/";
+const path = raw === "/b" ? "/" : raw;
+---
+
+<details
+  id="prototype-panel"
+  class="fixed right-3 bottom-3 z-50 w-64 border border-line bg-page/95 text-xs shadow-sm backdrop-blur-sm"
+  open
+>
+  <summary class="cursor-pointer px-3 py-2 font-medium select-none">
+    Prototype controls <span class="text-muted">· remove before launch</span>
+  </summary>
+  <div class="space-y-2 border-t border-line px-3 py-3">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-muted">Variant</span>
+      <div class="flex">
+        {variants.map(([href, name]) => (
+          <a
+            href={href}
+            class="seg"
+            aria-current={path === href ? "page" : undefined}
+          >
+            {name}
+          </a>
+        ))}
+      </div>
+    </div>
+    {groups.map((g) => (
+      <div class="flex items-center justify-between gap-2" role="group" aria-label={g.name}>
+        <span class="text-muted">{g.name}</span>
+        <div class="flex">
+          {g.options.map(([value, name]) => (
+            <button type="button" class="seg" data-key={g.key} data-value={value}>
+              {name}
+            </button>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</details>
+
+<script>
+  const KEY = "ckt-prototype-v3";
+  const DEFAULTS: Record<string, string> = { labels: "sans", font: "geist", projects: "list", grain: "std", theme: "system" };
+  const root = document.documentElement;
+
+  const load = (): Record<string, string> => {
+    try {
+      return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) || "{}") };
+    } catch {
+      return { ...DEFAULTS };
+    }
+  };
+
+  const apply = (prefs: Record<string, string>) => {
+    for (const [key, value] of Object.entries(prefs)) {
+      if (key === "theme" && value === "system") delete root.dataset.theme;
+      else root.dataset[key] = value;
+    }
+    document.querySelectorAll<HTMLButtonElement>("#prototype-panel button[data-key]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(prefs[b.dataset.key!] === b.dataset.value));
+    });
+  };
+
+  let prefs = load();
+  apply(prefs);
+
+  document.querySelectorAll<HTMLButtonElement>("#prototype-panel button[data-key]").forEach((b) => {
+    b.addEventListener("click", () => {
+      prefs = { ...prefs, [b.dataset.key!]: b.dataset.value! };
+      localStorage.setItem(KEY, JSON.stringify(prefs));
+      apply(prefs);
+    });
+  });
+</script>
+
+<style>
+  @reference "../styles/global.css";
+
+  .seg {
+    @apply -ml-px border border-line px-1.5 py-0.5 text-subtle first:ml-0 hover:text-fg;
+  }
+  .seg[aria-pressed="true"],
+  .seg[aria-current="page"] {
+    @apply relative bg-fill text-fg;
+  }
+</style>

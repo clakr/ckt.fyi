@@ -1,0 +1,16 @@
+---
+import { experience } from "../../data/content";
+---
+
+<h2 class="lbl">Experience</h2>
+<ol class="mt-6 divide-y divide-line">
+  {experience.map((job) => (
+    <li class="grid gap-1 py-4 first:pt-0 sm:grid-cols-[1fr_auto] sm:gap-x-6">
+      <p class="text-sm font-medium">
+        {job.company} <span class="font-normal text-muted">· {job.role}</span>
+      </p>
+      <p class="meta sm:row-span-2 sm:pt-0.5">{job.dates}</p>
+      <p class="text-sm text-subtle">{job.summary}</p>
+    </li>
+  ))}
+</ol>

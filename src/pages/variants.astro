@@ -1,0 +1,46 @@
+---
+// PROTOTYPE ONLY: variant picker. B won (2026-12-03) and is served at `/`.
+import Layout from "../layouts/Layout.astro";
+
+const variants = [
+  {
+    href: "/a",
+    name: "A — Structure only",
+    description: "Lines only where real edges are: container edges, column divider, section rules. No marks.",
+  },
+  {
+    href: "/",
+    name: "B — Structure + marks (chosen, served at /)",
+    description: "A plus + ticks where lines cross.",
+  },
+  {
+    href: "/c",
+    name: "C — Structure + geometric decoration",
+    description: "B plus pixel-dither accents, a dot-grid top band and a bracketed frame around the avatar.",
+  },
+];
+---
+
+<Layout title="ckt.fyi — prototype variants">
+  <div class="mx-auto min-h-dvh max-w-[1024px] border-x border-line">
+    <div class="h-12 md:h-16"></div>
+    <header class="relative rule-t px-6 py-10 md:px-10">
+      <p class="lbl">Prototype v2</p>
+      <h1 class="mt-4 text-2xl tracking-tight">Line style: structure ↔ decoration</h1>
+      <p class="mt-2 text-sm text-subtle">
+        Same placeholder content in each. Use the panel (bottom right) to switch variants and the other open choices.
+      </p>
+    </header>
+    <ul>
+      {variants.map((v) => (
+        <li class="relative rule-t">
+          <a class="block px-6 py-6 transition-colors hover:bg-hover md:px-10" href={v.href}>
+            <p class="text-sm font-medium">{v.name} <span aria-hidden="true">→</span></p>
+            <p class="mt-1 text-sm text-subtle">{v.description}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="relative rule-t"></div>
+  </div>
+</Layout>
