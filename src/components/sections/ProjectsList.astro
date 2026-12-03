@@ -3,14 +3,25 @@ import { projects } from "../../data/content";
 ---
 
 <ul class="mt-6 divide-y divide-line">
-  {projects.map((p) => (
-    <li>
-      <a class="group grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-x-6" href={p.href}>
-        <p class="text-sm font-medium group-hover:underline group-hover:underline-offset-4">
-          {p.title}
-        </p>
-        <p class="text-sm text-subtle">{p.description}</p>
-      </a>
-    </li>
-  ))}
+  {projects.map((p) => {
+    const Tag = p.href ? "a" : "div";
+    return (
+      <li>
+        <Tag
+          class:list={["grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-x-6", p.href && "group"]}
+          href={p.href}
+        >
+          <p
+            class:list={[
+              "text-sm font-medium",
+              p.href && "group-hover:underline group-hover:underline-offset-4",
+            ]}
+          >
+            {p.title}
+          </p>
+          <p class="text-sm text-subtle">{p.description}</p>
+        </Tag>
+      </li>
+    );
+  })}
 </ul>
