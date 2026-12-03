@@ -5,6 +5,7 @@ import Intro from "./sections/Intro.astro";
 import Experience from "./sections/Experience.astro";
 import Projects from "./sections/Projects.astro";
 import Tick from "./Tick.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 import { site } from "../data/content";
 
 const section = "relative rule-t md:rule-from-divider scroll-mt-16 px-6 py-10 md:px-10 md:py-16";
@@ -53,8 +54,11 @@ const firstSection = "relative max-md:rule-t scroll-mt-16 px-6 py-10 md:px-10 md
     <Tick class="top-0 left-0" />
     <Tick class="top-0 left-[240px] max-md:hidden" />
     <Tick class="top-0 left-full" />
-    <p class="meta">
-      © {new Date().getFullYear()} {site.name}
-    </p>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <p class="meta">
+        © {new Date().getFullYear()} {site.name}
+      </p>
+      <ThemeToggle />
+    </div>
   </footer>
 </div>
