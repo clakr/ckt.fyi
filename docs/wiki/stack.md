@@ -8,3 +8,9 @@ See also: [Rebuild from scratch](rebuild-from-scratch.md).
 
 - The site is SSG (no adapter) and deploys to Cloudflare Workers as static assets: `wrangler.jsonc` serves `./dist` from the Worker `ckt-fyi` (`ckt.fyi@8462ab1`).
 - The repo is public at `github.com/clakr/ckt.fyi`, and Workers Builds deploys every push to `main` (build `npm run build`, deploy `npx wrangler deploy`; preview builds on for other branches). It's live at `ckt-fyi.clarktolosa.workers.dev`; `ckt.fyi` still points at the old Vercel site until the DNS moves.
+
+## DNS on Cloudflare, ckt.fyi live (2026-12-03)
+
+- **Supersedes "ckt.fyi still points at the old Vercel site" above.** The `ckt.fyi` zone moved from GoDaddy DNS to Cloudflare (nameservers `donald`/`melina.ns.cloudflare.com`; GoDaddy stays the registrar). It went active at 20:12 UTC. `cv` was not carried over (the user approved deleting it). `fm`, `buckit` and `evenly` still point at Vercel, unproxied, until their own cleanup.
+- `ckt.fyi` and `www.ckt.fyi` are Worker custom domains in `wrangler.jsonc`. `workers_dev` and `preview_urls` are set explicitly, because Wrangler disables `workers.dev` when routes exist and the key is missing. A Redirect Rule sends `www` to the apex (301, path and query kept), and Always Use HTTPS is on.
+- The domain is not being transferred or renewed: Cloudflare lists `ckt.fyi` as Premium ($15.20/yr), and the user chose to pick a new domain on 2027-01-01 instead. `ckt.fyi` expires on 2026-12-27; GoDaddy has no card selected for its renewal. Reminders exist in Todoist and as an OpenCode automation.
