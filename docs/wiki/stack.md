@@ -40,4 +40,5 @@ See also: [Rebuild from scratch](rebuild-from-scratch.md).
 - Buckit already runs on Cloudflare as the Worker `tanstack-start-app` (`clakr/buckit-v3`'s `wrangler.jsonc`, D1 database `buckit`), so the Vercel project `buckit-v3` was deleted at the user's request.
 - The user keeps on Vercel: `ckt-construction-corp-v2` (`ckt.construction`), `kim`, `my-doctors-note-clone`, `neembly-exercise`, and the 39 Frontend Mentor challenges (43 projects).
 - The Vercel CLI was logged out and uninstalled, and its local config removed, at the user's request. Wrangler stays.
-- **Superseded:** the `buckit.ckt.fyi` record was deleted at the user's request. The portfolio keeps linking Buckit to its GitHub repo (the user chose not to link the live app, which opens on a login page).
+- ~~Open: `buckit.ckt.fyi` still has a CNAME to Vercel, which now returns 404.~~ Superseded below.
+- Later on 2026-12-04, the `buckit.ckt.fyi` record was deleted at the user's request. The portfolio keeps linking Buckit to its GitHub repo (the user chose not to link the live app, which opens on a login page).
