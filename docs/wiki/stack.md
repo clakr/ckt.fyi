@@ -14,3 +14,9 @@ See also: [Rebuild from scratch](rebuild-from-scratch.md).
 - **Supersedes "ckt.fyi still points at the old Vercel site" above.** The `ckt.fyi` zone moved from GoDaddy DNS to Cloudflare (nameservers `donald`/`melina.ns.cloudflare.com`; GoDaddy stays the registrar). It went active at 20:12 UTC. `cv` was not carried over (the user approved deleting it). `fm`, `buckit` and `evenly` still point at Vercel, unproxied, until their own cleanup.
 - `ckt.fyi` and `www.ckt.fyi` are Worker custom domains in `wrangler.jsonc`. `workers_dev` and `preview_urls` are set explicitly, because Wrangler disables `workers.dev` when routes exist and the key is missing. A Redirect Rule sends `www` to the apex (301, path and query kept), and Always Use HTTPS is on.
 - The domain is not being transferred or renewed: Cloudflare lists `ckt.fyi` as Premium ($15.20/yr), and the user chose to pick a new domain on 2027-01-01 instead. `ckt.fyi` expires on 2026-12-27; GoDaddy has no card selected for its renewal. Reminders exist in Todoist and as an OpenCode automation.
+
+## Cleanup: linktree (2026-12-03)
+
+- The old `ckt.fyi` site was the `clakr/linktree` repo on Vercel. Its history was audited first (17 commits, all by the user): no secrets, emails, phone numbers or addresses, only public profile links, so no pruning was needed.
+- The Vercel project `linktree` was deleted (`linktree-clakr.vercel.app` returns 404). The repo's homepage link was cleared, then the repo was archived (public, read-only).
+- GoDaddy: the user turned off auto-renew for `ckt.fyi` ("Cancels 27 Dec 2026"). The two other GoDaddy subscriptions are free website-builder plans with no renewal charge.
