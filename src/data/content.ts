@@ -13,7 +13,6 @@ export const site = {
 
 // In-page anchors. `href` must match a section id in src/pages/index.astro.
 export const sections: NavLink[] = [
-  { label: "Intro", href: "#intro" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
 ];

@@ -1,9 +1,12 @@
 @import "tailwindcss";
 @import "@fontsource-variable/geist";
+@import "@fontsource/cal-sans";
 
 /* Colour tokens use light-dark(): they follow the OS theme. */
 @theme {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Headings only (section and group labels, the name). Body stays in Geist. */
+  --font-heading: "Cal Sans", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   /* Page backgrounds (after opencode.ai): near-white / near-black. */
   --color-page: light-dark(#fbfbfb, #0c0c0c);
   --color-fg: light-dark(var(--color-gray-950), var(--color-gray-100));
@@ -30,18 +33,13 @@
     scroll-behavior: smooth;
   }
 
-  /* Grain: inline SVG feTurbulence used as a mask over a grain colour, painted
-     behind all content (z-index -1 in the root stacking context) so it never
-     touches text contrast. Two layers, one per theme (the other one's colour is
-     transparent via light-dark()):
-     - ::before, light theme: contrast-boosted noise (sparse, crisper specks),
-       so the texture is visible without darkening the page on average.
-     - ::after, dark theme: the original soft noise.
-     Strength = opacity, set by --grain-light / --grain-dark. */
-  html {
-    --grain-light: 0.75;
-    --grain-dark: 0.72;
-  }
+  /* Grain, "Med" (the old v2 medium): one layer per theme, the other theme's
+     colour is transparent via light-dark(). Strength = colour alpha × opacity.
+     - Light: black at 13.5%, opacity 0.55, over a mildly contrast-boosted
+       noise mask, so the specks sit at the measured v2 Med level on an empty
+       background: avg ~246.6, sd ~3.3 (base #fbfbfb is 251).
+     - Dark: white at 18%, opacity 0.72, plain noise. Unchanged from the
+       approved v3 build; measures ~#1f1f1f on an empty background here. */
   body::before,
   body::after {
     content: "";
@@ -51,12 +49,12 @@
     pointer-events: none;
   }
   body::before {
-    opacity: var(--grain-light);
-    background-color: light-dark(rgb(0 0 0 / 0.16), transparent);
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='4' intercept='-2'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.55;
+    background-color: light-dark(rgb(0 0 0 / 0.135), transparent);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='2' intercept='-0.85'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   body::after {
-    opacity: var(--grain-dark);
+    opacity: 0.72;
     background-color: light-dark(transparent, rgb(255 255 255 / 0.18));
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
@@ -100,10 +98,13 @@
 }
 
 /* Small labels: section headings ("Intro") and metadata (dates, footer). */
+/* Small labels: section headings and group headings. Cal Sans only ships 400,
+   and its stems read like Geist 500 at this size. */
 @utility lbl {
+  font-family: var(--font-heading);
   font-size: 0.8125rem;
   line-height: 1rem;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--color-muted);
 }
 
