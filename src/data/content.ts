@@ -19,11 +19,22 @@ export const sections: NavLink[] = [
   { label: "Projects", href: "#projects" },
 ];
 
-export const socials: NavLink[] = [
-  { label: "GitHub", href: "https://github.com/clakr" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/clark-tolosa/" },
-  { label: "Email", href: "mailto:clarktolosa@gmail.com" },
-  { label: "CV", href: "https://cv.ckt.fyi/" },
+export const linkGroups: { label: string; links: NavLink[] }[] = [
+  {
+    label: "Socials",
+    links: [
+      { label: "GitHub", href: "https://github.com/clakr" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/clark-tolosa/" },
+    ],
+  },
+  {
+    label: "Contact",
+    links: [{ label: "Email", href: "mailto:clarktolosa@gmail.com" }],
+  },
+  {
+    label: "Documents",
+    links: [{ label: "CV", href: "https://cv.ckt.fyi/" }],
+  },
 ];
 
 export const intro =
