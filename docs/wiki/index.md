@@ -22,3 +22,4 @@ A dated record of decisions and findings for the ckt.fyi portfolio rebuild. Ever
 - [Wiki location](wiki-location.md): the wiki lives inside the project repo.
 - [Working agreements](working-agreements.md): subagent model, one commit per delegation step.
 - [Step: no-comments pass](step-no-comments.md): pstack no-comments applied, two comments kept, constraint encodings pending (2026-12-03).
+- [Step: oxfmt and oxlint](step-oxc-tooling.md): formatter and linter wired in, coverage gaps (2026-12-03).
