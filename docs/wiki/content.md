@@ -65,3 +65,5 @@ See also: [Layout](layout.md).
 - Dates are years only. The user didn't object, but hasn't explicitly confirmed it.
 - No hosting or deploy setup yet. The template `README.md`, `AGENTS.md` and `.vscode/` haven't been trimmed.
 - `ckt.fyi@619d0a9`: at the user's request, the ↗ on projects is replaced by an icon for the link type. GitHub links (detected by hostname) get the Simple Icons GitHub mark, and other links get a globe. The svg `<title>` gives the name and says it opens in a new tab. The chief of staff made the edit directly. The sidebar still uses ↗.
+- `ckt.fyi@0538c1f`: the Documents group (CV) was removed at the user's request because they need to update their CV first. Restore it afterwards. The user also chose to keep the sidebar's plain ↗ instead of link-type icons ("it's apparent anyways").
+- Open: bring back Documents → CV once the user's CV is updated.
