@@ -12,3 +12,9 @@ How the user wants work on this project run. Each entry is dated.
     - `3b84464` feat: build visible-grid portfolio prototype
 
     Any reference to `25c5cf1` on another page means `3b84464`. The bootstrap commits were regenerated from a fresh `npm create astro` minimal template and `astro add tailwind`, not taken from the subagent's original scaffold.
+
+## Subagent model change (2026-12-03)
+
+- **Supersedes the DeepSeek V4.1 Flash rule above.** During the iDRS repo pass, every `opencode/deepseek-v4.1-flash-free` subagent stopped with "Free usage limit reached". A fresh `opencode/hy4-flash-free` subagent, which the user suggested, stopped with the same error, so the limit seems to cover the whole OpenCode free account.
+- The user chose: **`claude-agent/claude-sonnet-5` for research** (repo analysis, judgment) and **`claude-agent/haiku` for mechanical edits** (e.g. dropping approved text into `content.ts`).
+- Continuing a stopped session with a new `model` did not switch its model, so start fresh sessions instead.
