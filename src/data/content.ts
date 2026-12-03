@@ -27,7 +27,7 @@ export const socials: NavLink[] = [
 ];
 
 export const intro =
-  "Placeholder intro. One or two short sentences about who you are and what you do go here.";
+  "Fullstack web developer in Doha, Qatar, specializing in the frontend. I build web apps and sites with Vue, React and Astro, backed by Laravel and Firebase.";
 
 export const experience: Job[] = [
   {
