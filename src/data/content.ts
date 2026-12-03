@@ -31,10 +31,6 @@ export const linkGroups: { label: string; links: NavLink[] }[] = [
     label: "Contact",
     links: [{ label: "Email", href: "mailto:clarktolosa@gmail.com" }],
   },
-  {
-    label: "Documents",
-    links: [{ label: "CV", href: "https://cv.ckt.fyi/" }],
-  },
 ];
 
 export const intro =
