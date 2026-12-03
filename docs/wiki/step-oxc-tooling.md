@@ -2,10 +2,10 @@
 
 On 2026-12-03 the user asked to install and wire in oxfmt and oxlint. A subagent (DeepSeek V4.1 Flash) did it, following the oxc.rs docs.
 
-## As of `ckt.fyi@2786b4a`
+## As of `ckt.fyi@8df9ac3`
 
-- `ckt.fyi@90c44db` (tooling): `oxfmt@0.81.0`, `oxlint@1.96.0`, and `@astrojs/compiler-rs@0.5.3`, which oxfmt needs to format `.astro`. Configs are `.oxfmtrc.json` and `.oxlintrc.json`, and `.vscode/extensions.json` recommends `oxc.oxc-vscode`.
-- `ckt.fyi@2786b4a` (formatter output only). oxfmt's defaults (double quotes, semicolons, 2 spaces, width 100) already matched `src/`, so no style overrides were set.
+- `ckt.fyi@14a1967` (tooling): `oxfmt@0.81.0`, `oxlint@1.96.0`, and `@astrojs/compiler-rs@0.5.3`, which oxfmt needs to format `.astro`. Configs are `.oxfmtrc.json` and `.oxlintrc.json`, and `.vscode/extensions.json` recommends `oxc.oxc-vscode`.
+- `ckt.fyi@8df9ac3` (formatter output only). oxfmt's defaults (double quotes, semicolons, 2 spaces, width 100) already matched `src/`, so no style overrides were set.
 - Scripts: `npm run lint`, `npm run fmt`, `npm run fmt:check`. All exit 0.
 - oxlint plugins: eslint, typescript, unicorn, oxc, import. No type-aware linting, because it needs `oxlint-tsgolint`.
 - Coverage gaps: oxlint doesn't lint `.astro` templates (frontmatter and `<script>` only) or CSS. oxfmt skips `docs/wiki/**`.

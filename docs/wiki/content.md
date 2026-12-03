@@ -16,47 +16,47 @@ See also: [Layout](layout.md).
 - The only edits were two PDF line-break artifacts: "cross- browser" and "up-to- date". Everything else is kept as written, including "adish", "Wordpress" and "3 (three)".
 - `Job` is now company, location, dates and `roles[]` (title and highlights), because adish has two roles under one date range. The CV gives no dates per role, so none were added.
 - Company and location are separated by `·` instead of the CV's `–`, matching the existing style (the subagent's choice, not yet confirmed by the user).
-- **Superseded on 2026-12-03 by `ckt.fyi@748a90d`:** the user rejected the verbatim copy and the multi-role layout ("I like the minimal aesthetic earlier, I said make it your reference, you do not have to copy the structure"). The CV is the primary *reference*, and the content is written from it.
-- As of `ckt.fyi@748a90d`: the original layout (company · role, dates, one-line summary) is back. The chief of staff wrote the summaries from the CV. Judgment calls not yet confirmed by the user: dates are years only; adish shows "Lead Frontend Developer" with "Joined as a fullstack developer, then led…", which assumes the fullstack role came first (the CV lists Lead first and gives no dates per role).
+- **Superseded on 2026-12-03 by `ckt.fyi@66c3727`:** the user rejected the verbatim copy and the multi-role layout ("I like the minimal aesthetic earlier, I said make it your reference, you do not have to copy the structure"). The CV is the primary *reference*, and the content is written from it.
+- As of `ckt.fyi@66c3727`: the original layout (company · role, dates, one-line summary) is back. The chief of staff wrote the summaries from the CV. Judgment calls not yet confirmed by the user: dates are years only; adish shows "Lead Frontend Developer" with "Joined as a fullstack developer, then led…", which assumes the fullstack role came first (the CV lists Lead first and gives no dates per role).
 - Projects: the user doesn't want the CV descriptions. They want them derived from each repository. iDRS (private, personal account) and Coco Chaport (private, work account) need the user's help.
 
 ## Projects (2026-12-03)
 
-- As of `ckt.fyi@45b12d4` (the `feat(projects)` commit): Buckit (links to the GitHub repo, because `buckit.ckt.fyi` returns 404), iRealtee (`https://irealtee.com`) and Coco Chaport (no link). The descriptions were approved by the user. Sources: the user's commits, and a Buckit re-check by Sonnet.
+- As of `ckt.fyi@b42d416` (the `feat(projects)` commit): Buckit (links to the GitHub repo, because `buckit.ckt.fyi` returns 404), iRealtee (`https://irealtee.com`) and Coco Chaport (no link). The descriptions were approved by the user. Sources: the user's commits, and a Buckit re-check by Sonnet.
 - `Project.href` is optional, and a project without a link renders as a non-link row. Placed by a Haiku subagent.
 - Still open: whether to show a tech stack for each project.
 
 ## Experience rewrite (2026-12-03)
 
-- **Supersedes the summaries in `ckt.fyi@748a90d`.** As of `ckt.fyi@34c623b`, the summaries approved by the user are in place. M&M keeps the CV figures (91% SEO issues, 90+ Lighthouse). Marketing Master IO is written from the user's iRealtee commits. adish uses the role "Fullstack Web Developer" (the user's choice), with the summary ending "after a promotion, also led the frontend team through code reviews, mentoring and coding guidelines".
+- **Supersedes the summaries in `ckt.fyi@66c3727`.** As of `ckt.fyi@66848f3`, the summaries approved by the user are in place. M&M keeps the CV figures (91% SEO issues, 90+ Lighthouse). Marketing Master IO is written from the user's iRealtee commits. adish uses the role "Fullstack Web Developer" (the user's choice), with the summary ending "after a promotion, also led the frontend team through code reviews, mentoring and coding guidelines".
 - Dates stay years only. The user didn't object, but hasn't explicitly confirmed it either.
 - Placed by a Haiku subagent.
 - Buckit stays linked to its repo until the user moves their sites from Vercel to Cloudflare (user, 2026-12-03).
 
 ## Name, socials, avatar (2026-12-03)
 
-- `ckt.fyi@59862d5`: the user's name "Clark Kenneth C. Tolosa" committed, with the user's approval.
-- `ckt.fyi@508d3a1`: socials are GitHub, LinkedIn, Email (`mailto:`, which gets no new tab and no ↗) and CV (`cv.ckt.fyi`). The user approved this.
-- `ckt.fyi@a2b95f7`: the avatar is the user's GitHub avatar (`github.com/clakr.png`, 320px JPEG) at `src/assets/avatar.jpg`, rendered by `astro:assets` `<Image>`. The user asked for this.
+- `ckt.fyi@fceebad`: the user's name "Clark Kenneth C. Tolosa" committed, with the user's approval.
+- `ckt.fyi@4dd42c9`: socials are GitHub, LinkedIn, Email (`mailto:`, which gets no new tab and no ↗) and CV (`cv.ckt.fyi`). The user approved this.
+- `ckt.fyi@016f381`: the avatar is the user's GitHub avatar (`github.com/clakr.png`, 320px JPEG) at `src/assets/avatar.jpg`, rendered by `astro:assets` `<Image>`. The user asked for this.
 - Still open: the tech stack icons (proposal pending), the intro (the user wants it done last), and the footer still shows a `© YYYY` placeholder.
 
 ## Footer and tech icons (2026-12-03)
 
-- `ckt.fyi@e08524c`: the footer shows the year at build time (`new Date().getFullYear()`). The user chose this.
-- `ckt.fyi@4c52fad`: each project shows up to 3 Simple Icons (`simple-icons@16.39.0`, inlined SVG) in the muted grey, with the name as an SVG `<title>`. The stacks were chosen by the user: Buckit = TypeScript, React, Tailwind CSS; iRealtee = TypeScript, Astro, Vue; Coco Chaport = Nuxt, Vue, Laravel. Placed by a Haiku subagent.
+- `ckt.fyi@9fe8057`: the footer shows the year at build time (`new Date().getFullYear()`). The user chose this.
+- `ckt.fyi@4c2b3cf`: each project shows up to 3 Simple Icons (`simple-icons@16.39.0`, inlined SVG) in the muted grey, with the name as an SVG `<title>`. The stacks were chosen by the user: Buckit = TypeScript, React, Tailwind CSS; iRealtee = TypeScript, Astro, Vue; Coco Chaport = Nuxt, Vue, Laravel. Placed by a Haiku subagent.
 
 ## Intro (2026-12-03)
 
-- `ckt.fyi@0fb405a`: "Fullstack web developer in Doha, Qatar, specializing in the frontend. I build web apps and sites with Vue, React and Astro, backed by Laravel and Firebase." The user chose this from the chief of staff's drafts. "Doha" comes from the cv.ckt.fyi page title. The chief of staff made this one-line edit directly instead of through a subagent.
+- `ckt.fyi@ca59a0d`: "Fullstack web developer in Doha, Qatar, specializing in the frontend. I build web apps and sites with Vue, React and Astro, backed by Laravel and Firebase." The user chose this from the chief of staff's drafts. "Doha" comes from the cv.ckt.fyi page title. The chief of staff made this one-line edit directly instead of through a subagent.
 - Remaining placeholder: `site.description` (the meta description) still says "Personal portfolio — placeholder description."
 
 ## Sidebar link groups and new-tab projects (2026-12-03)
 
-- `ckt.fyi@576b66f`: project links open in a new tab (`target="_blank"`, `rel="noopener noreferrer"`), as the user asked.
-- **Supersedes the single "Elsewhere" group in `ckt.fyi@508d3a1`.** As of `ckt.fyi@6d3d9b2`, `linkGroups` gives Socials (GitHub, LinkedIn), Contact (Email, `clarktolosa@gmail.com`) and Documents (CV). The group names were the user's idea, refined by the chief of staff and approved by the user. Below md, the nav is a 2×2 grid.
+- `ckt.fyi@4f194e9`: project links open in a new tab (`target="_blank"`, `rel="noopener noreferrer"`), as the user asked.
+- **Supersedes the single "Elsewhere" group in `ckt.fyi@4dd42c9`.** As of `ckt.fyi@8290d9a`, `linkGroups` gives Socials (GitHub, LinkedIn), Contact (Email, `clarktolosa@gmail.com`) and Documents (CV). The group names were the user's idea, refined by the chief of staff and approved by the user. Below md, the nav is a 2×2 grid.
 - No phone number. The user asked whether it was safe, the chief of staff advised against it (spam, scams, SIM-swap risk), and the user agreed.
 - Placed by a Haiku subagent.
-- **Superseded by `ckt.fyi@619d0a9`:** `ckt.fyi@370cbb0`: linked projects show a muted ↗ after the title, matching the sidebar's external links, so users can see the link opens a new tab. The user asked for this; the chief of staff made the edit directly.
+- **Superseded by `ckt.fyi@3c4d02d`:** `ckt.fyi@2880e05`: linked projects show a muted ↗ after the title, matching the sidebar's external links, so users can see the link opens a new tab. The user asked for this; the chief of staff made the edit directly.
 
 ## Open items (as of 2026-12-03)
 
@@ -64,6 +64,6 @@ See also: [Layout](layout.md).
 - The Buckit link goes to the GitHub repo until the user moves their sites from Vercel to Cloudflare. After that, it could switch to the live URL.
 - Dates are years only. The user didn't object, but hasn't explicitly confirmed it.
 - No hosting or deploy setup yet. The template `README.md`, `AGENTS.md` and `.vscode/` haven't been trimmed.
-- `ckt.fyi@619d0a9`: at the user's request, the ↗ on projects is replaced by an icon for the link type. GitHub links (detected by hostname) get the Simple Icons GitHub mark, and other links get a globe. The svg `<title>` gives the name and says it opens in a new tab. The chief of staff made the edit directly. The sidebar still uses ↗.
-- `ckt.fyi@0538c1f`: the Documents group (CV) was removed at the user's request because they need to update their CV first. Restore it afterwards. The user also chose to keep the sidebar's plain ↗ instead of link-type icons ("it's apparent anyways").
+- `ckt.fyi@3c4d02d`: at the user's request, the ↗ on projects is replaced by an icon for the link type. GitHub links (detected by hostname) get the Simple Icons GitHub mark, and other links get a globe. The svg `<title>` gives the name and says it opens in a new tab. The chief of staff made the edit directly. The sidebar still uses ↗.
+- `ckt.fyi@a025485`: the Documents group (CV) was removed at the user's request because they need to update their CV first. Restore it afterwards. The user also chose to keep the sidebar's plain ↗ instead of link-type icons ("it's apparent anyways").
 - Open: bring back Documents → CV once the user's CV is updated.

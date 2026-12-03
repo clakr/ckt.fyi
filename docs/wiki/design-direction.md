@@ -22,5 +22,5 @@ See also: [Layout](layout.md).
 
 ## Color scheme toggle (2026-12-03)
 
-- **Amends "theme follows the OS".** The user asked for a toggle, without React if possible. As of `ckt.fyi@84b6d6d`, the footer (right side, the chief of staff's choice of placement) has System (the default), Light and Dark. The choice is saved in `localStorage.theme`, and `data-theme` on `<html>` sets `color-scheme`, so the `light-dark()` tokens flip. A blocking inline head script prevents a flash. It's a radiogroup with arrow keys and no framework.
+- **Amends "theme follows the OS".** The user asked for a toggle, without React if possible. As of `ckt.fyi@b53dbe8`, the footer (right side, the chief of staff's choice of placement) has System (the default), Light and Dark. The choice is saved in `localStorage.theme`, and `data-theme` on `<html>` sets `color-scheme`, so the `light-dark()` tokens flip. A blocking inline head script prevents a flash. It's a radiogroup with arrow keys and no framework.
 - Built by a Sonnet subagent. Sonnet was used instead of Haiku because the task involved judgment (no-flash setup, accessibility).

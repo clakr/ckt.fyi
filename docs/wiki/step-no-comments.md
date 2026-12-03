@@ -2,7 +2,7 @@
 
 On 2026-12-03 the user asked to apply pstack's `no-comments` skill. pstack isn't installed locally; the skill and its `comment-sicko` reviewer were taken from `github.com/michael-denyer/pstack-claude` (`plugins/pstack/skills/no-comments`, `plugins/pstack/agents/comment-sicko.md`). The reviewer ran on DeepSeek V4.1 Flash per [working agreements](working-agreements.md), not the skill's default Opus.
 
-## As of `ckt.fyi@8ba44d3`
+## As of `ckt.fyi@314faa6`
 
 - Scope: `src/**` and `astro.config.mjs`. 34 comment blocks deleted; the diff was checked to be comment-only and the build passes.
 - Kept: the sticky-containment note in `Shell.astro` (CSS rule, MDN `position` sticky) and `// @ts-check` in `astro.config.mjs` (tooling pragma).
