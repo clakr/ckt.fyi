@@ -1,5 +1,14 @@
-<div
-  class="size-20 rounded-full bg-fill outline outline-line"
-  role="img"
-  aria-label="Avatar placeholder"
-></div>
+---
+import { Image } from "astro:assets";
+import avatar from "../assets/avatar.jpg";
+import { site } from "../data/content";
+---
+
+<Image
+  src={avatar}
+  alt={site.name}
+  width={80}
+  height={80}
+  densities={[1, 2]}
+  class="size-20 rounded-full object-cover outline outline-line"
+/>
