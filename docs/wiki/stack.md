@@ -27,3 +27,10 @@ See also: [Rebuild from scratch](rebuild-from-scratch.md).
 - GitHub still serves the pre-purge commits by exact hash. The user accepted that risk and declined to recreate the repo or contact GitHub Support. The local backups were deleted.
 - The Vercel project `curriculum-vitae-web` was deleted. Strapi Cloud had no projects left (the CMS lapsed with the paid plan). At the user's request the Strapi account was deleted, its GitHub app uninstalled and its GitHub authorization revoked.
 - The user plans to update their CV in about two weeks (around 2026-12-17). Unarchive the repo if it's reused.
+
+## Cleanup: evenly, and fm moved to Cloudflare (2026-12-04)
+
+- **evenly:** the history audit was clean (28 commits by the user; no secrets, personal data or binaries). The Vercel project `evenly` was deleted, the `evenly` DNS record removed, the homepage link cleared and the repo archived. `evenly-five.vercel.app` still serves an older "Evenly" build that isn't under the `clakr` Vercel account, so it's probably on another account. The user should check.
+- **fm:** `clakr/fm-projects@a639b15` adds `wrangler.jsonc` (Worker `fm-projects`, static `dist/`, `workers_dev` on, custom domain `fm.ckt.fyi`). The old CNAME was deleted and `wrangler deploy` run from the laptop. Workers Builds is connected to `main` (build `bun run build`), but no build has run through it yet; the first one happens on the next push. The Vercel project `fm-projects` was deleted with the Vercel CLI, and the repo homepage now points to `fm-projects.clarktolosa.workers.dev`.
+- At the user's choice, the 39 Frontend Mentor challenge sites the fm index links to stay on Vercel (Hobby, free).
+- `buckit.ckt.fyi` still points at Vercel (404) until the Buckit migration.
