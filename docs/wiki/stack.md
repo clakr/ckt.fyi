@@ -34,3 +34,10 @@ See also: [Rebuild from scratch](rebuild-from-scratch.md).
 - **fm:** `clakr/fm-projects@a639b15` adds `wrangler.jsonc` (Worker `fm-projects`, static `dist/`, `workers_dev` on, custom domain `fm.ckt.fyi`). The old CNAME was deleted and `wrangler deploy` run from the laptop. Workers Builds is connected to `main` (build `bun run build`), but no build has run through it yet; the first one happens on the next push. The Vercel project `fm-projects` was deleted with the Vercel CLI, and the repo homepage now points to `fm-projects.clarktolosa.workers.dev`.
 - At the user's choice, the 39 Frontend Mentor challenge sites the fm index links to stay on Vercel (Hobby, free).
 - `buckit.ckt.fyi` still points at Vercel (404) until the Buckit migration.
+
+## Vercel wrap-up (2026-12-04)
+
+- Buckit already runs on Cloudflare as the Worker `tanstack-start-app` (`clakr/buckit-v3`'s `wrangler.jsonc`, D1 database `buckit`), so the Vercel project `buckit-v3` was deleted at the user's request.
+- The user keeps on Vercel: `ckt-construction-corp-v2` (`ckt.construction`), `kim`, `my-doctors-note-clone`, `neembly-exercise`, and the 39 Frontend Mentor challenges (43 projects).
+- The Vercel CLI was logged out and uninstalled, and its local config removed, at the user's request. Wrangler stays.
+- Open: `buckit.ckt.fyi` still has a CNAME to Vercel, which now returns 404.
