@@ -1,7 +1,4 @@
 ---
-// Shared two-column skeleton: structure lines (container edges, column divider,
-// full-bleed section rules) plus the "+" ticks where lines cross. Tick layers
-// are separate components in src/components/.
 import Sidebar from "./Sidebar.astro";
 import Avatar from "./Avatar.astro";
 import Intro from "./sections/Intro.astro";
@@ -14,19 +11,14 @@ const section = "relative rule-t md:rule-from-divider scroll-mt-16 px-6 py-10 md
 const firstSection = "relative max-md:rule-t scroll-mt-16 px-6 py-10 md:px-10 md:py-16";
 ---
 
-<!-- Container: 1024px max, framed left/right by hairlines that run the full page height. -->
 <div
   class="mx-auto grid min-h-dvh max-w-[1024px] grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr_auto] border-x border-line"
 >
-  <!-- Top band: empty breathing room. Its bottom edge carries the first
-       full-bleed rule; it scrolls away, so it never meets the sticky column. -->
-  <div class="relative rule-b h-12 md:h-16"></div>
+  <div class="rule-b h-12 md:h-16"></div>
 
   <!-- The two columns get their own wrapper: a sticky element is confined to
        its parent, so this stops the left column above the footer rule. -->
   <div class="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[240px_minmax(0,1fr)]">
-    <!-- Column 1: avatar + menu (sticky on desktop). No rule ever enters this
-         column on desktop: section rules start at the column divider. -->
     <Sidebar>
       <Fragment slot="marks">
         <Tick class="top-0 left-0 md:hidden" />
@@ -37,10 +29,6 @@ const firstSection = "relative max-md:rule-t scroll-mt-16 px-6 py-10 md:px-10 md
       </Fragment>
     </Sidebar>
 
-    <!-- Column 2: content. The left border is the column divider on desktop.
-         Section rules: full-bleed when stacked (mobile); on desktop they run from
-         the divider to the right viewport edge. Intro needs no rule on desktop
-         (the top band's rule sits at the same height). -->
     <main class="md:border-l md:border-line">
       <section id="intro" class={firstSection}>
         <Tick class="top-0 -left-[240px] max-md:hidden" />
@@ -63,7 +51,6 @@ const firstSection = "relative max-md:rule-t scroll-mt-16 px-6 py-10 md:px-10 md
     </main>
   </div>
 
-  <!-- Footer band closes the grid with one more full-bleed rule. -->
   <footer class="relative rule-t px-6 py-8 md:px-8">
     <Tick class="top-0 left-0" />
     <Tick class="top-0 left-[240px] max-md:hidden" />

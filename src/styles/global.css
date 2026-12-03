@@ -2,21 +2,14 @@
 @import "@fontsource-variable/geist";
 @import "@fontsource/cal-sans";
 
-/* Colour tokens use light-dark(): they follow the OS theme. */
 @theme {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  /* Headings only (section and group labels, the name). Body stays in Geist. */
   --font-heading: "Cal Sans", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  /* Page backgrounds (after opencode.ai): near-white / near-black. */
   --color-page: light-dark(#fbfbfb, #0c0c0c);
   --color-fg: light-dark(var(--color-gray-950), var(--color-gray-100));
   --color-subtle: light-dark(var(--color-gray-600), var(--color-gray-400));
-  /* Light value is gray-500 nudged darker (L 55.1% → 52%) so small labels stay
-     above 4.5:1 on the grain-darkened background (~#f5f5f5 on average). */
   --color-muted: light-dark(oklch(52% 0.027 264.364), var(--color-gray-400));
-  /* Hairlines (tailwindcss.com uses gray-950/5 and white/10). */
   --color-line: light-dark(rgb(3 7 18 / 0.08), rgb(255 255 255 / 0.1));
-  /* Technical marks (the "+" ticks where lines cross). */
   --color-mark: light-dark(rgb(3 7 18 / 0.25), rgb(255 255 255 / 0.3));
   --color-fill: light-dark(rgb(3 7 18 / 0.05), rgb(255 255 255 / 0.1));
 }
@@ -28,18 +21,10 @@
 
   html {
     @apply bg-page text-fg antialiased;
-    /* Horizontal rules extend to the viewport edges; clip the overflow they'd cause. */
     overflow-x: clip;
     scroll-behavior: smooth;
   }
 
-  /* Grain, "Med" (the old v2 medium): one layer per theme, the other theme's
-     colour is transparent via light-dark(). Strength = colour alpha × opacity.
-     - Light: black at 13.5%, opacity 0.55, over a mildly contrast-boosted
-       noise mask, so the specks sit at the measured v2 Med level on an empty
-       background: avg ~246.6, sd ~3.3 (base #fbfbfb is 251).
-     - Dark: white at 18%, opacity 0.72, plain noise. Unchanged from the
-       approved v3 build; measures ~#1f1f1f on an empty background here. */
   body::before,
   body::after {
     content: "";
@@ -60,9 +45,8 @@
   }
 }
 
-/* Full-bleed horizontal hairline. Place on a `relative` element; the line
-   sits on its top edge and runs to both viewport edges. */
 @utility rule-t {
+  position: relative;
   &::before {
     content: "";
     position: absolute;
@@ -75,8 +59,8 @@
   }
 }
 
-/* Same hairline on the bottom edge (::after), e.g. for the top band. */
 @utility rule-b {
+  position: relative;
   &::after {
     content: "";
     position: absolute;
@@ -89,17 +73,12 @@
   }
 }
 
-/* Desktop section rules: start at the column divider instead of the left
-   viewport edge, so they never run behind the sticky left column. */
 @utility rule-from-divider {
   &::before {
     left: 0;
   }
 }
 
-/* Small labels: section headings ("Intro") and metadata (dates, footer). */
-/* Small labels: section headings and group headings. Cal Sans only ships 400,
-   and its stems read like Geist 500 at this size. */
 @utility lbl {
   font-family: var(--font-heading);
   font-size: 0.8125rem;
