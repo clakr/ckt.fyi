@@ -33,21 +33,21 @@ export const experience: Job[] = [
     role: "Web Developer",
     dates: "2026",
     summary:
-      "Built custom WordPress themes for automotive clients, maintained eight client sites, and tuned performance to 90+ Lighthouse scores.",
+      "Built three custom-theme WordPress sites for automotive clients, maintained eight more, cut SEO technical issues by 91% and pushed two sites to 90+ Lighthouse scores.",
   },
   {
     company: "Marketing Master IO",
     role: "Fullstack Web Developer",
     dates: "2024–2026",
     summary:
-      "Built a real estate CRM in Vue, Astro, PHP and Firebase, from secure lead capture to white-label, SEO-ready property pages.",
+      "Built iRealtee's public Astro site — property search, agent portfolios, white-label branding and SEO — plus its LMS, analytics and secure lead capture.",
   },
   {
     company: "adish International Corporation",
-    role: "Lead Frontend Developer",
+    role: "Fullstack Web Developer",
     dates: "2023–2024",
     summary:
-      "Joined as a fullstack developer, then led the frontend team through code reviews, mentoring, coding guidelines and shared components.",
+      "Built Coco Chaport's LINE bot flows, counselor console and Laravel API; after a promotion, also led the frontend team through code reviews, mentoring and coding guidelines.",
   },
 ];
 
