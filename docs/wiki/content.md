@@ -39,3 +39,8 @@ See also: [Layout](layout.md).
 - `ckt.fyi@508d3a1`: socials are GitHub, LinkedIn, Email (`mailto:`, which gets no new tab and no ↗) and CV (`cv.ckt.fyi`). The user approved this.
 - `ckt.fyi@a2b95f7`: the avatar is the user's GitHub avatar (`github.com/clakr.png`, 320px JPEG) at `src/assets/avatar.jpg`, rendered by `astro:assets` `<Image>`. The user asked for this.
 - Still open: the tech stack icons (proposal pending), the intro (the user wants it done last), and the footer still shows a `© YYYY` placeholder.
+
+## Footer and tech icons (2026-12-03)
+
+- `ckt.fyi@e08524c`: the footer shows the year at build time (`new Date().getFullYear()`). The user chose this.
+- `ckt.fyi@4c52fad`: each project shows up to 3 Simple Icons (`simple-icons@16.39.0`, inlined SVG) in the muted grey, with the name as an SVG `<title>`. The stacks were chosen by the user: Buckit = TypeScript, React, Tailwind CSS; iRealtee = TypeScript, Astro, Vue; Coco Chaport = Nuxt, Vue, Laravel. Placed by a Haiku subagent.
