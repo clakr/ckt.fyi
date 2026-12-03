@@ -44,3 +44,8 @@ See also: [Layout](layout.md).
 
 - `ckt.fyi@e08524c`: the footer shows the year at build time (`new Date().getFullYear()`). The user chose this.
 - `ckt.fyi@4c52fad`: each project shows up to 3 Simple Icons (`simple-icons@16.39.0`, inlined SVG) in the muted grey, with the name as an SVG `<title>`. The stacks were chosen by the user: Buckit = TypeScript, React, Tailwind CSS; iRealtee = TypeScript, Astro, Vue; Coco Chaport = Nuxt, Vue, Laravel. Placed by a Haiku subagent.
+
+## Intro (2026-12-03)
+
+- `ckt.fyi@0fb405a`: "Fullstack web developer in Doha, Qatar, specializing in the frontend. I build web apps and sites with Vue, React and Astro, backed by Laravel and Firebase." The user chose this from the chief of staff's drafts. "Doha" comes from the cv.ckt.fyi page title. The chief of staff made this one-line edit directly instead of through a subagent.
+- Remaining placeholder: `site.description` (the meta description) still says "Personal portfolio — placeholder description."
