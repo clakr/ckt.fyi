@@ -7,21 +7,10 @@ import { experience } from "../../data/content";
   {experience.map((job) => (
     <li class="grid gap-1 py-4 first:pt-0 sm:grid-cols-[1fr_auto] sm:gap-x-6">
       <p class="text-sm font-medium">
-        {job.company} <span class="font-normal text-muted">· {job.location}</span>
+        {job.company} <span class="font-normal text-muted">· {job.role}</span>
       </p>
       <p class="meta sm:row-span-2 sm:pt-0.5">{job.dates}</p>
-      <div class="flex flex-col gap-3">
-        {job.roles.map((role) => (
-          <div>
-            <p class="text-sm">{role.title}</p>
-            <ul class="mt-1 list-disc space-y-1 pl-4 text-sm text-subtle">
-              {role.highlights.map((highlight) => (
-                <li>{highlight}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+      <p class="text-sm text-subtle">{job.summary}</p>
     </li>
   ))}
 </ol>
