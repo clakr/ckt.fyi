@@ -56,7 +56,7 @@ See also: [Layout](layout.md).
 - **Supersedes the single "Elsewhere" group in `ckt.fyi@508d3a1`.** As of `ckt.fyi@6d3d9b2`, `linkGroups` gives Socials (GitHub, LinkedIn), Contact (Email, `clarktolosa@gmail.com`) and Documents (CV). The group names were the user's idea, refined by the chief of staff and approved by the user. Below md, the nav is a 2×2 grid.
 - No phone number. The user asked whether it was safe, the chief of staff advised against it (spam, scams, SIM-swap risk), and the user agreed.
 - Placed by a Haiku subagent.
-- `ckt.fyi@370cbb0`: linked projects show a muted ↗ after the title, matching the sidebar's external links, so users can see the link opens a new tab. The user asked for this; the chief of staff made the edit directly.
+- **Superseded by `ckt.fyi@619d0a9`:** `ckt.fyi@370cbb0`: linked projects show a muted ↗ after the title, matching the sidebar's external links, so users can see the link opens a new tab. The user asked for this; the chief of staff made the edit directly.
 
 ## Open items (as of 2026-12-03)
 
@@ -64,3 +64,4 @@ See also: [Layout](layout.md).
 - The Buckit link goes to the GitHub repo until the user moves their sites from Vercel to Cloudflare. After that, it could switch to the live URL.
 - Dates are years only. The user didn't object, but hasn't explicitly confirmed it.
 - No hosting or deploy setup yet. The template `README.md`, `AGENTS.md` and `.vscode/` haven't been trimmed.
+- `ckt.fyi@619d0a9`: at the user's request, the ↗ on projects is replaced by an icon for the link type. GitHub links (detected by hostname) get the Simple Icons GitHub mark, and other links get a globe. The svg `<title>` gives the name and says it opens in a new tab. The chief of staff made the edit directly. The sidebar still uses ↗.
