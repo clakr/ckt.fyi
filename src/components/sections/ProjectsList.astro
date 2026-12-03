@@ -29,6 +29,8 @@ const icons: Record<Tech, { path: string }> = {
         <Tag
           class:list={["grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-x-6", p.href && "group"]}
           href={p.href}
+          target={p.href && "_blank"}
+          rel={p.href && "noopener noreferrer"}
         >
           <p
             class:list={[
