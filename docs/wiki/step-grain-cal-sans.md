@@ -11,6 +11,7 @@ On 2026-12-03, a subagent (DeepSeek V4.1 Flash) applied the user's follow-ups fr
 
 ## Open observations
 
+- On 2026-12-03, the user reviewed the dark-mode grey and the small Cal Sans sizes and said "this is fine". Both stay as they are at `98bef11`.
 - The dark background measured about 30.6 average in the new capture, against about 27 in the 2026-12-03 v3 capture, even though the dark CSS was identical. The subagent blamed differences in the capture setup. When I looked on 2026-12-03, it read as dark grey rather than near-black `#0c0c0c`. The user hasn't commented on this.
 
 ## Friction
