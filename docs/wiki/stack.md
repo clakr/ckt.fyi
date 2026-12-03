@@ -20,3 +20,10 @@ See also: [Rebuild from scratch](rebuild-from-scratch.md).
 - The old `ckt.fyi` site was the `clakr/linktree` repo on Vercel. Its history was audited first (17 commits, all by the user): no secrets, emails, phone numbers or addresses, only public profile links, so no pruning was needed.
 - The Vercel project `linktree` was deleted (`linktree-clakr.vercel.app` returns 404). The repo's homepage link was cleared, then the repo was archived (public, read-only).
 - GoDaddy: the user turned off auto-renew for `ckt.fyi` ("Cancels 27 Dec 2026"). The two other GoDaddy subscriptions are free website-builder plans with no renewal charge.
+
+## Cleanup: cv (2026-12-03)
+
+- `clakr/curriculum-vitae` (Astro site plus a Strapi CMS, public) had personal contact data in its history: two information JSON files and two CV PDFs. These were removed from every commit on `main` and `old-main` with `git filter-repo` and force-pushed. It held no real secrets (only Strapi placeholder keys). The repo's homepage link was cleared and the repo was archived.
+- GitHub still serves the pre-purge commits by exact hash. The user accepted that risk and declined to recreate the repo or contact GitHub Support. The local backups were deleted.
+- The Vercel project `curriculum-vitae-web` was deleted. Strapi Cloud had no projects left (the CMS lapsed with the paid plan). At the user's request the Strapi account was deleted, its GitHub app uninstalled and its GitHub authorization revoked.
+- The user plans to update their CV in about two weeks (around 2026-12-17). Unarchive the repo if it's reused.
