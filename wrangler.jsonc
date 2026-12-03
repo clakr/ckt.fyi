@@ -1,6 +1,12 @@
 {
   "name": "ckt-fyi",
   "compatibility_date": "2026-12-03",
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    { "pattern": "ckt.fyi", "custom_domain": true },
+    { "pattern": "www.ckt.fyi", "custom_domain": true },
+  ],
   "assets": {
     "directory": "./dist",
   },
