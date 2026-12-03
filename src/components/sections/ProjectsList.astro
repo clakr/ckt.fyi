@@ -1,5 +1,24 @@
 ---
-import { projects } from "../../data/content";
+import {
+  siAstro,
+  siLaravel,
+  siNuxt,
+  siReact,
+  siTailwindcss,
+  siTypescript,
+  siVuedotjs,
+} from "simple-icons";
+import { projects, type Tech } from "../../data/content";
+
+const icons: Record<Tech, { path: string }> = {
+  TypeScript: siTypescript,
+  React: siReact,
+  "Tailwind CSS": siTailwindcss,
+  Astro: siAstro,
+  Vue: siVuedotjs,
+  Nuxt: siNuxt,
+  Laravel: siLaravel,
+};
 ---
 
 <ul class="mt-6 divide-y divide-line">
@@ -20,6 +39,16 @@ import { projects } from "../../data/content";
             {p.title}
           </p>
           <p class="text-sm text-subtle">{p.description}</p>
+          <ul class="mt-2 flex flex-wrap gap-2.5 sm:col-start-2" aria-label="Tech stack">
+            {p.stack.map((tech) => (
+              <li>
+                <svg class="size-3.5 fill-current text-muted" viewBox="0 0 24 24" role="img">
+                  <title>{tech}</title>
+                  <path d={icons[tech].path} />
+                </svg>
+              </li>
+            ))}
+          </ul>
         </Tag>
       </li>
     );

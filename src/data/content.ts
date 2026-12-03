@@ -5,7 +5,8 @@ export type Job = {
   dates: string;
   summary: string;
 };
-export type Project = { title: string; description: string; href?: string };
+export type Tech = "TypeScript" | "React" | "Tailwind CSS" | "Astro" | "Vue" | "Nuxt" | "Laravel";
+export type Project = { title: string; description: string; href?: string; stack: Tech[] };
 
 export const site = {
   name: "Clark Kenneth C. Tolosa",
@@ -58,16 +59,19 @@ export const projects: Project[] = [
     href: "https://github.com/clakr/buckit-v3",
     description:
       "Personal finance tracker — accounts, savings buckets, debts and goals — with saved templates that record income, savings and debt payments in one step.",
+    stack: ["TypeScript", "React", "Tailwind CSS"],
   },
   {
     title: "iRealtee",
     href: "https://irealtee.com",
     description:
       "Real estate platform's public site — property search, agent portfolios and white-label branding for each brokerage — built in Astro and Vue.",
+    stack: ["TypeScript", "Astro", "Vue"],
   },
   {
     title: "Coco Chaport",
     description:
       "LINE-integrated chat platform where Japanese students report bullying to a bot and get handed to counselors in a real-time operator console.",
+    stack: ["Nuxt", "Vue", "Laravel"],
   },
 ];
