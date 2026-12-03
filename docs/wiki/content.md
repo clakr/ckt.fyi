@@ -19,3 +19,9 @@ See also: [Layout](layout.md).
 - **Superseded on 2026-12-03 by `ckt.fyi@748a90d`:** the user rejected the verbatim copy and the multi-role layout ("I like the minimal aesthetic earlier, I said make it your reference, you do not have to copy the structure"). The CV is the primary *reference*, and the content is written from it.
 - As of `ckt.fyi@748a90d`: the original layout (company · role, dates, one-line summary) is back. The chief of staff wrote the summaries from the CV. Judgment calls not yet confirmed by the user: dates are years only; adish shows "Lead Frontend Developer" with "Joined as a fullstack developer, then led…", which assumes the fullstack role came first (the CV lists Lead first and gives no dates per role).
 - Projects: the user doesn't want the CV descriptions. They want them derived from each repository. iDRS (private, personal account) and Coco Chaport (private, work account) need the user's help.
+
+## Projects (2026-12-03)
+
+- As of `ckt.fyi@45b12d4` (the `feat(projects)` commit): Buckit (links to the GitHub repo, because `buckit.ckt.fyi` returns 404), iRealtee (`https://irealtee.com`) and Coco Chaport (no link). The descriptions were approved by the user. Sources: the user's commits, and a Buckit re-check by Sonnet.
+- `Project.href` is optional, and a project without a link renders as a non-link row. Placed by a Haiku subagent.
+- Still open: whether to show a tech stack for each project.
