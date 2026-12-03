@@ -8,7 +8,7 @@ export type Job = {
 export type Project = { title: string; description: string; href?: string };
 
 export const site = {
-  name: "Name Surname",
+  name: "Clark Kenneth C. Tolosa",
   title: "ckt.fyi",
   description: "Personal portfolio — placeholder description.",
 };
