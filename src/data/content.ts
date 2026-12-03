@@ -19,9 +19,10 @@ export const sections: NavLink[] = [
 ];
 
 export const socials: NavLink[] = [
-  { label: "Social 1", href: "#" },
-  { label: "Social 2", href: "#" },
-  { label: "Social 3", href: "#" },
+  { label: "GitHub", href: "https://github.com/clakr" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/clark-tolosa/" },
+  { label: "Email", href: "mailto:clarktolosa@gmail.com" },
+  { label: "CV", href: "https://cv.ckt.fyi/" },
 ];
 
 export const intro =
