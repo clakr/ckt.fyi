@@ -49,3 +49,10 @@ See also: [Layout](layout.md).
 
 - `ckt.fyi@0fb405a`: "Fullstack web developer in Doha, Qatar, specializing in the frontend. I build web apps and sites with Vue, React and Astro, backed by Laravel and Firebase." The user chose this from the chief of staff's drafts. "Doha" comes from the cv.ckt.fyi page title. The chief of staff made this one-line edit directly instead of through a subagent.
 - Remaining placeholder: `site.description` (the meta description) still says "Personal portfolio — placeholder description."
+
+## Sidebar link groups and new-tab projects (2026-12-03)
+
+- `ckt.fyi@576b66f`: project links open in a new tab (`target="_blank"`, `rel="noopener noreferrer"`), as the user asked.
+- **Supersedes the single "Elsewhere" group in `ckt.fyi@508d3a1`.** As of `ckt.fyi@6d3d9b2`, `linkGroups` gives Socials (GitHub, LinkedIn), Contact (Email, `clarktolosa@gmail.com`) and Documents (CV). The group names were the user's idea, refined by the chief of staff and approved by the user. Below md, the nav is a 2×2 grid.
+- No phone number. The user asked whether it was safe, the chief of staff advised against it (spam, scams, SIM-swap risk), and the user agreed.
+- Placed by a Haiku subagent.
