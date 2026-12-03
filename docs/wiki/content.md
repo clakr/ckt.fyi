@@ -32,3 +32,10 @@ See also: [Layout](layout.md).
 - Dates stay years only. The user didn't object, but hasn't explicitly confirmed it either.
 - Placed by a Haiku subagent.
 - Buckit stays linked to its repo until the user moves their sites from Vercel to Cloudflare (user, 2026-12-03).
+
+## Name, socials, avatar (2026-12-03)
+
+- `ckt.fyi@59862d5`: the user's name "Clark Kenneth C. Tolosa" committed, with the user's approval.
+- `ckt.fyi@508d3a1`: socials are GitHub, LinkedIn, Email (`mailto:`, which gets no new tab and no ↗) and CV (`cv.ckt.fyi`). The user approved this.
+- `ckt.fyi@a2b95f7`: the avatar is the user's GitHub avatar (`github.com/clakr.png`, 320px JPEG) at `src/assets/avatar.jpg`, rendered by `astro:assets` `<Image>`. The user asked for this.
+- Still open: the tech stack icons (proposal pending), the intro (the user wants it done last), and the footer still shows a `© YYYY` placeholder.
