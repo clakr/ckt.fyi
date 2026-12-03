@@ -15,6 +15,7 @@ A dated record of decisions and findings for the ckt.fyi portfolio rebuild. Ever
 - [Prototype v1](prototype-v1.md): first layout prototype (2026-12-03, uncommitted), its open judgment calls, and the friction it hit.
 - [Prototype v2 variants](prototype-v2-variants.md): A/B/C versions from structure to decoration, plus a toggle panel (2026-12-03, uncommitted).
 - [Prototype v3: chosen config](prototype-v3-chosen-config.md): B as the default, rules kept out of the left column, stronger light grain (2026-12-03, uncommitted).
+- [Step: Med grain, Cal Sans, menu tweak](step-grain-cal-sans.md): pruned to B, then grain set to Med, Cal Sans headings, Intro link dropped (2026-12-03).
 
 ## Preferences
 
