@@ -39,6 +39,11 @@ const icons: Record<Tech, { path: string }> = {
             ]}
           >
             {p.title}
+            {p.href && (
+              <span class="ml-0.5 text-xs font-normal text-muted" aria-hidden="true">
+                ↗
+              </span>
+            )}
           </p>
           <p class="text-sm text-subtle">{p.description}</p>
           <ul class="mt-2 flex flex-wrap gap-2.5 sm:col-start-2" aria-label="Tech stack">
