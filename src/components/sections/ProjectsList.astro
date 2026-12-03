@@ -1,6 +1,7 @@
 ---
 import {
   siAstro,
+  siGithub,
   siLaravel,
   siNuxt,
   siReact,
@@ -39,11 +40,32 @@ const icons: Record<Tech, { path: string }> = {
             ]}
           >
             {p.title}
-            {p.href && (
-              <span class="ml-0.5 text-xs font-normal text-muted" aria-hidden="true">
-                ↗
-              </span>
-            )}
+            {p.href &&
+              (new URL(p.href).hostname === "github.com" ? (
+                <svg
+                  class="ml-1.5 inline size-3.5 fill-current align-[-2px] text-muted"
+                  viewBox="0 0 24 24"
+                  role="img"
+                >
+                  <title>GitHub repository (opens in a new tab)</title>
+                  <path d={siGithub.path} />
+                </svg>
+              ) : (
+                <svg
+                  class="ml-1.5 inline size-3.5 align-[-2px] text-muted"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  role="img"
+                >
+                  <title>Website (opens in a new tab)</title>
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                </svg>
+              ))}
           </p>
           <p class="text-sm text-subtle">{p.description}</p>
           <ul class="mt-2 flex flex-wrap gap-2.5 sm:col-start-2" aria-label="Tech stack">
