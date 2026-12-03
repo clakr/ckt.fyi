@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # prototype screenshots
 .prototype-shots/
+
+# wrangler
+.wrangler/
