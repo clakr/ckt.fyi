@@ -25,3 +25,10 @@ See also: [Layout](layout.md).
 - As of `ckt.fyi@45b12d4` (the `feat(projects)` commit): Buckit (links to the GitHub repo, because `buckit.ckt.fyi` returns 404), iRealtee (`https://irealtee.com`) and Coco Chaport (no link). The descriptions were approved by the user. Sources: the user's commits, and a Buckit re-check by Sonnet.
 - `Project.href` is optional, and a project without a link renders as a non-link row. Placed by a Haiku subagent.
 - Still open: whether to show a tech stack for each project.
+
+## Experience rewrite (2026-12-03)
+
+- **Supersedes the summaries in `ckt.fyi@748a90d`.** As of `ckt.fyi@34c623b`, the summaries approved by the user are in place. M&M keeps the CV figures (91% SEO issues, 90+ Lighthouse). Marketing Master IO is written from the user's iRealtee commits. adish uses the role "Fullstack Web Developer" (the user's choice), with the summary ending "after a promotion, also led the frontend team through code reviews, mentoring and coding guidelines".
+- Dates stay years only. The user didn't object, but hasn't explicitly confirmed it either.
+- Placed by a Haiku subagent.
+- Buckit stays linked to its repo until the user moves their sites from Vercel to Cloudflare (user, 2026-12-03).
