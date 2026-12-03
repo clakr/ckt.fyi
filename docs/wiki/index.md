@@ -19,3 +19,4 @@ A dated record of decisions and findings for the ckt.fyi portfolio rebuild. Ever
 ## Preferences
 
 - [Wiki location](wiki-location.md): the wiki lives inside the project repo.
+- [Working agreements](working-agreements.md): subagent model, one commit per delegation step.

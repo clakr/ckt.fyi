@@ -22,6 +22,12 @@ On 2026-12-03, a subagent applied the user's choices from [Prototype v2 variants
 - Dark grain is unchanged and lifts `#0c0c0c` to about `#1b1b1b`.
 - When I looked at the screenshots on 2026-12-03, the light grain at Std read as clearly visible, close to paper or static. It may be stronger than the user wants.
 
+On 2026-12-03, the user approved v3 (committed as `ckt.fyi@25c5cf1`) and then asked for:
+- Grain at **Med** in both light and dark.
+- **Cal Sans** for headings. I took "headings" to mean the name and the section headings; this is my judgment call, not yet confirmed. On 2026-12-03 the user confirmed the large intro sentence stays in Geist.
+- The **"Intro" menu link** removed. The Intro section itself stays.
+- The user said "we can commit with this option". I took that as approval to remove variants A and C and the toggle panel. That's my judgment call, and it's recoverable from `25c5cf1`.
+
 ## Contrast change (judgment call, unconfirmed)
 
 The muted grey in light mode was darkened (gray-500 lightness 55.1% → 52%). On the grain-darkened background it measured about 4.45:1, below WCAG AA's 4.5:1, and now measures about 5.2:1.
