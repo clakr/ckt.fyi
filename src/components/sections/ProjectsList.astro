@@ -6,7 +6,9 @@ import { projects } from "../../data/content";
   {projects.map((p) => (
     <li>
       <a class="group grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-x-6" href={p.href}>
-        <p class="text-sm font-medium group-hover:underline group-hover:underline-offset-4">{p.title}</p>
+        <p class="text-sm font-medium group-hover:underline group-hover:underline-offset-4">
+          {p.title}
+        </p>
         <p class="text-sm text-subtle">{p.description}</p>
       </a>
     </li>

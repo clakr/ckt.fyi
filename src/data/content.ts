@@ -1,5 +1,10 @@
 export type NavLink = { label: string; href: string };
-export type Job = { company: string; role: string; dates: string; summary: string };
+export type Job = {
+  company: string;
+  role: string;
+  dates: string;
+  summary: string;
+};
 export type Project = { title: string; description: string; href: string };
 
 export const site = {
@@ -23,9 +28,24 @@ export const intro =
   "Placeholder intro. One or two short sentences about who you are and what you do go here.";
 
 export const experience: Job[] = [
-  { company: "Company A", role: "Role", dates: "YYYY–YYYY", summary: "One-line summary of the role." },
-  { company: "Company B", role: "Role", dates: "YYYY–YYYY", summary: "One-line summary of the role." },
-  { company: "Company C", role: "Role", dates: "YYYY–YYYY", summary: "One-line summary of the role." },
+  {
+    company: "Company A",
+    role: "Role",
+    dates: "YYYY–YYYY",
+    summary: "One-line summary of the role.",
+  },
+  {
+    company: "Company B",
+    role: "Role",
+    dates: "YYYY–YYYY",
+    summary: "One-line summary of the role.",
+  },
+  {
+    company: "Company C",
+    role: "Role",
+    dates: "YYYY–YYYY",
+    summary: "One-line summary of the role.",
+  },
 ];
 
 export const projects: Project[] = [
