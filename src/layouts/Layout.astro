@@ -1,9 +1,6 @@
 ---
 import "../styles/global.css";
 import { site } from "../data/content";
-// PROTOTYPE ONLY: remove these two imports (and their tags below) before launch.
-import PrototypeHead from "../prototype/PrototypeHead.astro";
-import PrototypePanel from "../prototype/PrototypePanel.astro";
 
 interface Props {
   title?: string;
@@ -20,10 +17,8 @@ const { title = site.title } = Astro.props;
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
-    <PrototypeHead />
   </head>
   <body class="min-h-dvh font-sans">
     <slot />
-    <PrototypePanel />
   </body>
 </html>

@@ -1,29 +1,14 @@
 ---
-// Shared two-column skeleton for every variant. Structure lines (container
-// edges, column divider, full-bleed section rules) live here and are the same
-// in A, B and C. Variant layers are separate components:
-//   B adds src/components/variants/marks/*  (technical marks)
-//   C adds src/components/variants/decor/*  (geometric decoration)
-// To drop a variant later: delete its folder and the lines that use it here.
+// Shared two-column skeleton: structure lines (container edges, column divider,
+// full-bleed section rules) plus the "+" ticks where lines cross. Tick layers
+// are separate components in src/components/.
 import Sidebar from "./Sidebar.astro";
 import Avatar from "./Avatar.astro";
 import Intro from "./sections/Intro.astro";
 import Experience from "./sections/Experience.astro";
 import Projects from "./sections/Projects.astro";
+import Tick from "./Tick.astro";
 import { site } from "../data/content";
-// Variant B + C
-import Tick from "./variants/marks/Tick.astro";
-// Variant C
-import AvatarFrame from "./variants/decor/AvatarFrame.astro";
-import Dither from "./variants/decor/Dither.astro";
-import DotField from "./variants/decor/DotField.astro";
-
-interface Props {
-  variant: "a" | "b" | "c";
-}
-const { variant } = Astro.props;
-const marks = variant === "b" || variant === "c";
-const decor = variant === "c";
 
 const section = "relative rule-t md:rule-from-divider scroll-mt-16 px-6 py-10 md:px-10 md:py-16";
 const firstSection = "relative max-md:rule-t scroll-mt-16 px-6 py-10 md:px-10 md:py-16";
@@ -35,9 +20,7 @@ const firstSection = "relative max-md:rule-t scroll-mt-16 px-6 py-10 md:px-10 md
 >
   <!-- Top band: empty breathing room. Its bottom edge carries the first
        full-bleed rule; it scrolls away, so it never meets the sticky column. -->
-  <div class="relative rule-b h-12 md:h-16">
-    {decor && <DotField />}
-  </div>
+  <div class="relative rule-b h-12 md:h-16"></div>
 
   <!-- The two columns get their own wrapper: a sticky element is confined to
        its parent, so this stops the left column above the footer rule. -->
@@ -45,20 +28,12 @@ const firstSection = "relative max-md:rule-t scroll-mt-16 px-6 py-10 md:px-10 md
     <!-- Column 1: avatar + menu (sticky on desktop). No rule ever enters this
          column on desktop: section rules start at the column divider. -->
     <Sidebar>
-      {marks && (
-        <Fragment slot="marks">
-          <Tick class="top-0 left-0 md:hidden" />
-          <Tick class="top-0 left-full md:hidden" />
-        </Fragment>
-      )}
+      <Fragment slot="marks">
+        <Tick class="top-0 left-0 md:hidden" />
+        <Tick class="top-0 left-full md:hidden" />
+      </Fragment>
       <Fragment slot="avatar">
-        {decor ? (
-          <AvatarFrame>
-            <Avatar />
-          </AvatarFrame>
-        ) : (
-          <Avatar />
-        )}
+        <Avatar />
       </Fragment>
     </Sidebar>
 
@@ -68,34 +43,21 @@ const firstSection = "relative max-md:rule-t scroll-mt-16 px-6 py-10 md:px-10 md
          (the top band's rule sits at the same height). -->
     <main class="md:border-l md:border-line">
       <section id="intro" class={firstSection}>
-        {marks && (
-          <>
-            <Tick class="top-0 -left-[240px] max-md:hidden" />
-            <Tick class="top-0 left-0" />
-            <Tick class="top-0 left-full" />
-          </>
-        )}
+        <Tick class="top-0 -left-[240px] max-md:hidden" />
+        <Tick class="top-0 left-0" />
+        <Tick class="top-0 left-full" />
         <Intro />
       </section>
 
       <section id="experience" class={section}>
-        {marks && (
-          <>
-            <Tick class="top-0 left-0" />
-            <Tick class="top-0 left-full" />
-          </>
-        )}
+        <Tick class="top-0 left-0" />
+        <Tick class="top-0 left-full" />
         <Experience />
       </section>
 
       <section id="projects" class={section}>
-        {decor && <Dither class="inset-x-0 top-0" />}
-        {marks && (
-          <>
-            <Tick class="top-0 left-0" />
-            <Tick class="top-0 left-full" />
-          </>
-        )}
+        <Tick class="top-0 left-0" />
+        <Tick class="top-0 left-full" />
         <Projects />
       </section>
     </main>
@@ -103,14 +65,9 @@ const firstSection = "relative max-md:rule-t scroll-mt-16 px-6 py-10 md:px-10 md
 
   <!-- Footer band closes the grid with one more full-bleed rule. -->
   <footer class="relative rule-t px-6 py-8 md:px-8">
-    {decor && <Dither class="inset-x-0 top-0" from="right" />}
-    {marks && (
-      <>
-        <Tick class="top-0 left-0" />
-        <Tick class="top-0 left-[240px] max-md:hidden" />
-        <Tick class="top-0 left-full" />
-      </>
-    )}
+    <Tick class="top-0 left-0" />
+    <Tick class="top-0 left-[240px] max-md:hidden" />
+    <Tick class="top-0 left-full" />
     <p class="meta">© YYYY {site.name}</p>
   </footer>
 </div>

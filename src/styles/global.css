@@ -1,12 +1,9 @@
 @import "tailwindcss";
 @import "@fontsource-variable/geist";
-@import "@fontsource-variable/geist-mono";
 
-/* Colour tokens use light-dark(): they follow the OS theme by default and
-   follow `color-scheme` when something pins it (see [data-theme] below). */
+/* Colour tokens use light-dark(): they follow the OS theme. */
 @theme {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
   /* Page backgrounds (after opencode.ai): near-white / near-black. */
   --color-page: light-dark(#fbfbfb, #0c0c0c);
   --color-fg: light-dark(var(--color-gray-950), var(--color-gray-100));
@@ -16,21 +13,14 @@
   --color-muted: light-dark(oklch(52% 0.027 264.364), var(--color-gray-400));
   /* Hairlines (tailwindcss.com uses gray-950/5 and white/10). */
   --color-line: light-dark(rgb(3 7 18 / 0.08), rgb(255 255 255 / 0.1));
-  /* Technical marks (ticks, brackets, dimension lines). */
+  /* Technical marks (the "+" ticks where lines cross). */
   --color-mark: light-dark(rgb(3 7 18 / 0.25), rgb(255 255 255 / 0.3));
   --color-fill: light-dark(rgb(3 7 18 / 0.05), rgb(255 255 255 / 0.1));
-  --color-hover: light-dark(rgb(3 7 18 / 0.025), rgb(255 255 255 / 0.05));
 }
 
 @layer base {
   :root {
     color-scheme: light dark;
-  }
-  [data-theme="light"] {
-    color-scheme: light;
-  }
-  [data-theme="dark"] {
-    color-scheme: dark;
   }
 
   html {
@@ -47,7 +37,7 @@
      - ::before, light theme: contrast-boosted noise (sparse, crisper specks),
        so the texture is visible without darkening the page on average.
      - ::after, dark theme: the original soft noise.
-     Strength = opacity, set per level by --grain-light / --grain-dark. */
+     Strength = opacity, set by --grain-light / --grain-dark. */
   html {
     --grain-light: 0.75;
     --grain-dark: 0.72;
