@@ -20,6 +20,8 @@ export const intro =
 export const site = {
   name: "Clark Kenneth C. Tolosa",
   jobTitle: "Fullstack Web Developer",
+  locality: "Doha",
+  country: "QA",
   description: intro,
 };
 
