@@ -52,3 +52,4 @@ See also: [Rebuild from scratch](rebuild-from-scratch.md).
 - Chief of staff's judgment call, not yet confirmed: HSTS `max-age` is 1 year, without `includeSubDomains` or `preload`.
 - `ckt.fyi@b53ccbc` blocked the Cloudflare Web Analytics beacon, which Cloudflare injects into the page on the edge. The follow-up commit allows `static.cloudflareinsights.com` (script) and `cloudflareinsights.com` (connect) so analytics keeps working.
 - Later on 2026-12-04, at the user's request, `workers_dev` is `false`, so `ckt-fyi.clarktolosa.workers.dev` no longer serves the site. `preview_urls` stays on for Workers Builds previews.
+- The user chose 1-year `immutable` caching for `/_astro/*` (hashed filenames, so changes still reach visitors). The HTML and unhashed files stay `max-age=0, must-revalidate`.
