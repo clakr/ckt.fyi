@@ -65,9 +65,20 @@ See also: [Layout](layout.md).
 - The stack is the index's own (TypeScript, Astro, Tailwind CSS), not the challenges' stacks.
 - It's marked "Archived" because the user no longer works on it. Projects take an optional `archived` flag, which shows a badge under the title. The GitHub repo is not archived.
 
+## SEO and GEO (2026-12-04)
+
+The user asked for SEO and GEO work. No task list existed, so the chief of staff proposed six items and the user approved all of them.
+
+- `ckt.fyi@b2e68a4`: `site.description` is now the intro, unchanged (155 characters), so the two can't drift apart. The page title is "Clark Kenneth C. Tolosa — Fullstack Web Developer", built from `site.name` and `site.jobTitle` and leaving out the domain. Both approved by the user.
+- `ckt.fyi@34cbacc`: `site: "https://ckt.fyi"` in `astro.config.mjs`, plus canonical, Open Graph and per-scheme `theme-color` meta.
+- `ckt.fyi@f12b495`: `@astrojs/sitemap` and a `robots.txt` endpoint that allows all crawlers (AI crawlers included) and points to the sitemap.
+- `ckt.fyi@9761e34`: `ProfilePage` JSON-LD with a `Person` as its `mainEntity`: name, job title "Fullstack Web Developer", description, avatar, email, `sameAs` (GitHub, LinkedIn) and address Doha, QA. The user approved the job title and including the location. Email and links come from `linkGroups`.
+- `ckt.fyi@c4f8882`: `/llms.txt` (llmstxt.org format) generated from `content.ts`.
+- `ckt.fyi@35f4577`: a 1200×630 `/og.png` rendered at build time with satori and sharp in the light theme (hairline frame, avatar, name, role, domain from `site`). The user approved the draft as is. `@fontsource/geist` (static woff) is there only because satori can't read the variable woff2.
+
 ## Open items (as of 2026-12-03)
 
-- The meta description (`site.description`) still says "Personal portfolio — placeholder description." The chief of staff suggested reusing the intro; the user hasn't answered yet.
+- ~~The meta description (`site.description`) still says "Personal portfolio — placeholder description." The chief of staff suggested reusing the intro; the user hasn't answered yet.~~ Superseded 2026-12-04: resolved in `ckt.fyi@b2e68a4` (the intro is the description).
 - The Buckit link goes to the GitHub repo until the user moves their sites from Vercel to Cloudflare. After that, it could switch to the live URL.
 - Dates are years only. The user didn't object, but hasn't explicitly confirmed it.
 - No hosting or deploy setup yet. The template `README.md`, `AGENTS.md` and `.vscode/` haven't been trimmed.
