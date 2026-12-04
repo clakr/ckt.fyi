@@ -85,3 +85,6 @@ The user asked for SEO and GEO work. No task list existed, so the chief of staff
 - `ckt.fyi@3c4d02d`: at the user's request, the ↗ on projects is replaced by an icon for the link type. GitHub links (detected by hostname) get the Simple Icons GitHub mark, and other links get a globe. The svg `<title>` gives the name and says it opens in a new tab. The chief of staff made the edit directly. The sidebar still uses ↗.
 - `ckt.fyi@a025485`: the Documents group (CV) was removed at the user's request because they need to update their CV first. Restore it afterwards. The user also chose to keep the sidebar's plain ↗ instead of link-type icons ("it's apparent anyways").
 - Open: bring back Documents → CV once the user's CV is updated.
+- 2026-12-04: the favicon was still the Astro template logo. The user chose a "CT" monogram in Cal Sans on a rounded square. `src/lib/monogram.ts` renders it with satori at build time:
+  - `favicon.svg` follows the theme: a dark square in light mode, a light one in dark mode.
+  - `favicon.ico` (a 32 px PNG) and `apple-touch-icon.png` (180 px, full square for iOS to round) use the dark version. The chief of staff picked dark for these; the user hasn't confirmed.
