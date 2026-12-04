@@ -14,10 +14,13 @@ export type Project = {
   archived?: boolean;
 };
 
+export const intro =
+  "Fullstack web developer in Doha, Qatar, specializing in the frontend. I build web apps and sites with Vue, React and Astro, backed by Laravel and Firebase.";
+
 export const site = {
   name: "Clark Kenneth C. Tolosa",
-  title: "ckt.fyi",
-  description: "Personal portfolio — placeholder description.",
+  jobTitle: "Fullstack Web Developer",
+  description: intro,
 };
 
 export const sections: NavLink[] = [
@@ -38,9 +41,6 @@ export const linkGroups: { label: string; links: NavLink[] }[] = [
     links: [{ label: "Email", href: "mailto:clarktolosa@gmail.com" }],
   },
 ];
-
-export const intro =
-  "Fullstack web developer in Doha, Qatar, specializing in the frontend. I build web apps and sites with Vue, React and Astro, backed by Laravel and Firebase.";
 
 export const experience: Job[] = [
   {
