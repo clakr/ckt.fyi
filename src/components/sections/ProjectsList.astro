@@ -66,6 +66,11 @@ const icons: Record<Tech, { path: string }> = {
                   <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
                 </svg>
               ))}
+            {p.archived && (
+              <span class="mt-1 block w-fit rounded border border-line px-1.5 text-xs font-normal text-muted">
+                Archived
+              </span>
+            )}
           </p>
           <p class="text-sm text-subtle">{p.description}</p>
           <ul class="mt-2 flex flex-wrap gap-2.5 sm:col-start-2" aria-label="Tech stack">

@@ -58,6 +58,13 @@ See also: [Layout](layout.md).
 - Placed by a Haiku subagent.
 - **Superseded by `ckt.fyi@3c4d02d`:** `ckt.fyi@2880e05`: linked projects show a muted ↗ after the title, matching the sidebar's external links, so users can see the link opens a new tab. The user asked for this; the chief of staff made the edit directly.
 
+## Frontend Mentor Projects (2026-12-04)
+
+- Added as the fourth project, after Coco Chaport. The description is based on the fm-projects header text and was approved by the user.
+- It links to `fm-projects.clarktolosa.workers.dev`, not `fm.ckt.fyi`, because `ckt.fyi` expires on 2026-12-27.
+- The stack is the index's own (TypeScript, Astro, Tailwind CSS), not the challenges' stacks.
+- It's marked "Archived" because the user no longer works on it. Projects take an optional `archived` flag, which shows a badge under the title. The GitHub repo is not archived.
+
 ## Open items (as of 2026-12-03)
 
 - The meta description (`site.description`) still says "Personal portfolio — placeholder description." The chief of staff suggested reusing the intro; the user hasn't answered yet.

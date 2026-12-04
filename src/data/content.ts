@@ -6,7 +6,13 @@ export type Job = {
   summary: string;
 };
 export type Tech = "TypeScript" | "React" | "Tailwind CSS" | "Astro" | "Vue" | "Nuxt" | "Laravel";
-export type Project = { title: string; description: string; href?: string; stack: Tech[] };
+export type Project = {
+  title: string;
+  description: string;
+  href?: string;
+  stack: Tech[];
+  archived?: boolean;
+};
 
 export const site = {
   name: "Clark Kenneth C. Tolosa",
@@ -80,5 +86,13 @@ export const projects: Project[] = [
     description:
       "LINE-integrated chat platform where Japanese students report bullying to a bot and get handed to counselors in a real-time operator console.",
     stack: ["Nuxt", "Vue", "Laravel"],
+  },
+  {
+    title: "Frontend Mentor Projects",
+    href: "https://fm-projects.clarktolosa.workers.dev",
+    description:
+      "Index of the 39 challenges I've completed on frontendmentor.io, each with links to its live site, repository and challenge page.",
+    stack: ["TypeScript", "Astro", "Tailwind CSS"],
+    archived: true,
   },
 ];
