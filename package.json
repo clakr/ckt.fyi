@@ -12,6 +12,7 @@
     "fmt:check": "oxfmt --check"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource/cal-sans": "^5.3.0",
     "@tailwindcss/vite": "^4.3.5",
