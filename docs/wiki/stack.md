@@ -43,3 +43,10 @@ See also: [Rebuild from scratch](rebuild-from-scratch.md).
 - The Vercel CLI was logged out and uninstalled, and its local config removed, at the user's request. Wrangler stays.
 - ~~Open: `buckit.ckt.fyi` still has a CNAME to Vercel, which now returns 404.~~ Superseded below.
 - Later on 2026-12-04, the `buckit.ckt.fyi` record was deleted at the user's request. The portfolio keeps linking Buckit to its GitHub repo (the user chose not to link the live app, which opens on a login page).
+
+## 404 page and security headers (2026-12-04)
+
+- `ckt.fyi@9db8b27`: `src/pages/404.astro`, served by the Worker through `not_found_handling: "404-page"` in `wrangler.jsonc`.
+- At the user's request, the site sends security headers from `public/_headers`: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `frame-ancestors`, `Permissions-Policy` and HSTS. The user's reasoning: little real risk on a static site, but good practice and a clean scanner score.
+- The user also asked for a CSP. It's Astro's `security.csp`, a `<meta>` tag with hashes for bundled scripts and styles. Astro doesn't hash `is:inline` scripts, so the theme toggle script became a bundled script. The pre-paint theme script moved to `src/scripts/theme-init.js`, and `astro.config.mjs` hashes that file. Verified with `wrangler dev`: no CSP violations, and the theme toggle works.
+- Chief of staff's judgment call, not yet confirmed: HSTS `max-age` is 1 year, without `includeSubDomains` or `preload`.
