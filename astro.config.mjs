@@ -24,11 +24,13 @@ export default defineConfig({
       directives: [
         "default-src 'self'",
         "img-src 'self' data:",
+        "connect-src 'self' https://cloudflareinsights.com",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
       ],
       scriptDirective: {
+        resources: ["'self'", "https://static.cloudflareinsights.com"],
         hashes: [themeInitHash],
       },
     },
