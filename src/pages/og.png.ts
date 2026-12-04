@@ -8,11 +8,11 @@ const WIDTH = 1200;
 const HEIGHT = 630;
 const INSET = 80;
 const PAD = 56;
-const PAGE = "#fbfbfb";
-const FG = "#030712";
-const MUTED = "#6a7282";
-const LINE = "rgba(3, 7, 18, 0.08)";
-const MARK = "rgba(3, 7, 18, 0.25)";
+const PAGE = "#0c0c0c";
+const FG = "#f3f4f6";
+const MUTED = "#99a1af";
+const LINE = "rgba(255, 255, 255, 0.1)";
+const MARK = "rgba(255, 255, 255, 0.3)";
 
 type Node = { type: string; props: Record<string, unknown> };
 const h = (

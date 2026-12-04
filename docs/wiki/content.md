@@ -88,3 +88,4 @@ The user asked for SEO and GEO work. No task list existed, so the chief of staff
 - 2026-12-04: the favicon was still the Astro template logo. The user chose a "CT" monogram in Cal Sans on a rounded square. `src/lib/monogram.ts` renders it with satori at build time:
   - `favicon.svg` follows the theme: a dark square in light mode, a light one in dark mode.
   - `favicon.ico` (a 32 px PNG) and `apple-touch-icon.png` (180 px, full square for iOS to round) use the dark version. ~~The chief of staff picked dark for these; the user hasn't confirmed.~~ Confirmed by the user on 2026-12-04.
+- 2026-12-04: at the user's request, the OG image uses the site's dark-mode colors (page `#0c0c0c`, text gray-100, muted gray-400, white lines). The tab icon keeps following the theme, also at the user's request.
