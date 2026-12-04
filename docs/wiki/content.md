@@ -80,8 +80,8 @@ The user asked for SEO and GEO work. No task list existed, so the chief of staff
 
 - ~~The meta description (`site.description`) still says "Personal portfolio — placeholder description." The chief of staff suggested reusing the intro; the user hasn't answered yet.~~ Superseded 2026-12-04: resolved in `ckt.fyi@b2e68a4` (the intro is the description).
 - The Buckit link goes to the GitHub repo until the user moves their sites from Vercel to Cloudflare. After that, it could switch to the live URL.
-- Dates are years only. The user didn't object, but hasn't explicitly confirmed it.
-- No hosting or deploy setup yet. The template `README.md`, `AGENTS.md` and `.vscode/` haven't been trimmed.
+- ~~Dates are years only. The user didn't object, but hasn't explicitly confirmed it.~~ Superseded 2026-12-04: the user doesn't mind years or months, so years stay.
+- ~~No hosting or deploy setup yet. The template `README.md`, `AGENTS.md` and `.vscode/` haven't been trimmed.~~ Superseded 2026-12-04: hosting is on Cloudflare (see [Stack](stack.md)). `README.md` and `AGENTS.md` are rewritten for this project; `.vscode/` is kept because it was already customized (oxc extension, dev launch config).
 - `ckt.fyi@3c4d02d`: at the user's request, the ↗ on projects is replaced by an icon for the link type. GitHub links (detected by hostname) get the Simple Icons GitHub mark, and other links get a globe. The svg `<title>` gives the name and says it opens in a new tab. The chief of staff made the edit directly. The sidebar still uses ↗.
 - `ckt.fyi@a025485`: the Documents group (CV) was removed at the user's request because they need to update their CV first. Restore it afterwards. The user also chose to keep the sidebar's plain ↗ instead of link-type icons ("it's apparent anyways").
 - Open: bring back Documents → CV once the user's CV is updated.
