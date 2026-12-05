@@ -29,7 +29,6 @@
 
   html {
     @apply bg-page text-fg antialiased;
-    overflow-x: clip;
     scroll-behavior: smooth;
   }
 

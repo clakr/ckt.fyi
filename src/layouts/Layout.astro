@@ -62,6 +62,8 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="min-h-dvh font-sans">
-    <slot />
+    <div class="overflow-x-clip">
+      <slot />
+    </div>
   </body>
 </html>
